@@ -637,15 +637,15 @@ public class Rclone {
         
         // vfs_cache_max_size = 5G
         params.add("--vfs-cache-max-size");
-        params.add("5G");
+        params.add("15G");
         
         // vfs_cache_max_age = 1d
         params.add("--vfs-cache-max-age");
-        params.add("1d");
+        params.add("5d");
         
         // dir_cache_time = 1d
         params.add("--dir-cache-time");
-        params.add("1d");
+        params.add("5d");
 
         if(null != user && user.length() > 0) {
             params.add("--user");
