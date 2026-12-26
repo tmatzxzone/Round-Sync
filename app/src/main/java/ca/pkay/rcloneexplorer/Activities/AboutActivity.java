@@ -33,6 +33,7 @@ public class AboutActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         ActivityHelper.applyTheme(this);
         setContentView(R.layout.activity_about);
+        ActivityHelper.applyEdgeToEdgeInsets(this);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         ActionBar actionBar = getSupportActionBar();

@@ -43,6 +43,7 @@ class FilterActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         ActivityHelper.applyTheme(this)
         setContentView(R.layout.activity_filter)
+        ActivityHelper.applyEdgeToEdgeInsets(this)
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
         val actionBar = supportActionBar

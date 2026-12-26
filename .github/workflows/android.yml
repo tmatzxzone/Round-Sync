@@ -47,6 +47,8 @@ jobs:
 
       - name: Setup Android SDK
         uses: android-actions/setup-android@v4
+        with:
+          packages: 'platform-tools platforms;android-36 build-tools;35.0.0 build-tools;36.0.0'
 
       - name: Cache NDK
         id: cache-ndk
@@ -65,6 +67,7 @@ jobs:
         with:
           path: |
             ~/go/pkg/mod
+            rclone/cache/gopath/pkg/mod
             ~/.cache/go-build
           key: ${{ runner.os }}-go-${{ env.GO_VERSION }}-rclone-${{ env.RCLONE_VERSION }}-${{ hashFiles('rclone/build.gradle') }}
           restore-keys: |

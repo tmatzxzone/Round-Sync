@@ -32,6 +32,7 @@ public class AboutLibsActivity extends AppCompatActivity implements AboutLibrari
         super.onCreate(savedInstanceState);
         ActivityHelper.applyTheme(this);
         setContentView(R.layout.activity_about_libs);
+        ActivityHelper.applyEdgeToEdgeInsets(this);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         ActionBar actionBar = getSupportActionBar();

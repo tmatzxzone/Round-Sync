@@ -59,6 +59,7 @@ public class SharingActivity extends AppCompatActivity implements ShareRemotesFr
         super.onCreate(savedInstanceState);
         ActivityHelper.applyTheme(this);
         setContentView(R.layout.activity_sharing);
+        ActivityHelper.applyEdgeToEdgeInsets(this);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
 

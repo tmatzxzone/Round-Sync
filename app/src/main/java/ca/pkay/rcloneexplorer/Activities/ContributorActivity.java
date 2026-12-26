@@ -18,6 +18,7 @@ public class ContributorActivity extends AppCompatActivity {
         ActivityHelper.applyTheme(this);
         try {
             setContentView(R.layout.activity_contributors);
+            ActivityHelper.applyEdgeToEdgeInsets(this);
         } catch (Exception e) {
             MarkdownView.closeOnMissingWebView(this, e);
         }
