@@ -1121,6 +1121,17 @@ public class FileExplorerFragment extends Fragment implements   FileExplorerRecy
         context = null;
     }
 
+    public boolean handleNavigationClick() {
+        if (isInMoveMode) {
+            cancelMoveClicked();
+            return true;
+        } else if (recyclerViewAdapter != null && recyclerViewAdapter.isInSelectMode()) {
+            recyclerViewAdapter.cancelSelection();
+            return true;
+        }
+        return false;
+    }
+
     public boolean onBackButtonPressed() {
         if (recyclerViewAdapter.isInSelectMode()) {
             recyclerViewAdapter.cancelSelection();

@@ -88,4 +88,38 @@
             app:useSimpleSummaryProvider="true" />
     </PreferenceCategory>
 
+    <PreferenceCategory android:title="@string/preference_category_header_rclone">
+        <ListPreference
+            android:defaultValue="full"
+            android:entries="@array/rclone_vfs_cache_modes"
+            android:entryValues="@array/rclone_vfs_cache_modes"
+            android:key="@string/pref_key_rclone_vfs_cache_mode"
+            android:title="@string/pref_rclone_vfs_cache_mode_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            android:defaultValue="10G"
+            android:key="@string/pref_key_rclone_vfs_cache_max_size"
+            android:title="@string/pref_rclone_vfs_cache_max_size_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            android:defaultValue="5d"
+            android:key="@string/pref_key_rclone_vfs_cache_max_age"
+            android:title="@string/pref_rclone_vfs_cache_max_age_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            android:defaultValue="5d"
+            android:key="@string/pref_key_rclone_dir_cache_time"
+            android:title="@string/pref_rclone_dir_cache_time_title"
+            app:useSimpleSummaryProvider="true" />
+
+        <EditTextPreference
+            android:defaultValue=""
+            android:key="@string/pref_key_rclone_serve_extra_args"
+            android:title="@string/pref_rclone_serve_extra_args_title"
+            app:useSimpleSummaryProvider="true" />
+    </PreferenceCategory>
+
 </PreferenceScreen>

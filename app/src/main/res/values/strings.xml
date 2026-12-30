@@ -622,4 +622,9 @@
     <string name="pref_proxy_password">Password</string>
     <string name="intro_update_checks_title">Update Notifications</string>
     <string name="intro_update_checks_description">If you want to recieve updates, you can enable the switch below! We will notify if an update is available, and you can then choose to apply it.</string>
+    <string name="pref_rclone_vfs_cache_mode_title">VFS cache mode</string>
+    <string name="pref_rclone_vfs_cache_max_size_title">VFS cache max size</string>
+    <string name="pref_rclone_vfs_cache_max_age_title">VFS cache max age</string>
+    <string name="pref_rclone_dir_cache_time_title">Directory cache time</string>
+    <string name="pref_rclone_serve_extra_args_title">Extra serve arguments</string>
 </resources>

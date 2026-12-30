@@ -631,21 +631,45 @@ public class Rclone {
         ArrayList<String> params = new ArrayList<>(Arrays.asList(
                 createCommandWithOptions("serve", commandProtocol, "--addr", address, path)));
 
-        // vfs_cache_mode = full
+        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
+
+        String vfsCacheMode = sharedPreferences.getString(
+                context.getString(R.string.pref_key_rclone_vfs_cache_mode), "full");
+        if (vfsCacheMode == null || vfsCacheMode.trim().isEmpty()) {
+            vfsCacheMode = "full";
+        }
         params.add("--vfs-cache-mode");
-        params.add("full");
-        
-        // vfs_cache_max_size = 5G
+        params.add(vfsCacheMode.trim());
+
+        String vfsCacheMaxSize = sharedPreferences.getString(
+                context.getString(R.string.pref_key_rclone_vfs_cache_max_size), "10G");
+        if (vfsCacheMaxSize == null || vfsCacheMaxSize.trim().isEmpty()) {
+            vfsCacheMaxSize = "10G";
+        }
         params.add("--vfs-cache-max-size");
-        params.add("10G");
-        
-        // vfs_cache_max_age = 1d
+        params.add(vfsCacheMaxSize.trim());
+
+        String vfsCacheMaxAge = sharedPreferences.getString(
+                context.getString(R.string.pref_key_rclone_vfs_cache_max_age), "5d");
+        if (vfsCacheMaxAge == null || vfsCacheMaxAge.trim().isEmpty()) {
+            vfsCacheMaxAge = "5d";
+        }
         params.add("--vfs-cache-max-age");
-        params.add("5d");
-        
-        // dir_cache_time = 1d
+        params.add(vfsCacheMaxAge.trim());
+
+        String dirCacheTime = sharedPreferences.getString(
+                context.getString(R.string.pref_key_rclone_dir_cache_time), "5d");
+        if (dirCacheTime == null || dirCacheTime.trim().isEmpty()) {
+            dirCacheTime = "5d";
+        }
         params.add("--dir-cache-time");
-        params.add("5d");
+        params.add(dirCacheTime.trim());
+
+        String extraServeArgs = sharedPreferences.getString(
+                context.getString(R.string.pref_key_rclone_serve_extra_args), "");
+        if (extraServeArgs != null && !extraServeArgs.trim().isEmpty()) {
+            params.addAll(parseExtraArgs(extraServeArgs));
+        }
 
         if(null != user && user.length() > 0) {
             params.add("--user");
@@ -662,7 +686,6 @@ public class Rclone {
             params.add(baseUrl);
         }
 
-        SharedPreferences sharedPreferences = PreferenceManager.getDefaultSharedPreferences(context);
         boolean isLoggingEnabled = sharedPreferences.getBoolean(context.getString(R.string.pref_key_logs), false);
         if (isLoggingEnabled) {
             File serveLog = new File(context.getExternalFilesDir("logs"), "serve.log");
@@ -679,6 +702,39 @@ public class Rclone {
             // todo: guard callers against null result
             return null;
         }
+    }
+
+    private List<String> parseExtraArgs(String argsString) {
+        List<String> result = new ArrayList<>();
+        StringBuilder current = new StringBuilder();
+        boolean inSingleQuote = false;
+        boolean inDoubleQuote = false;
+        boolean escaped = false;
+
+        for (int i = 0; i < argsString.length(); i++) {
+            char c = argsString.charAt(i);
+            if (escaped) {
+                current.append(c);
+                escaped = false;
+            } else if (c == '\\' && !inSingleQuote) {
+                escaped = true;
+            } else if (c == '\'' && !inDoubleQuote) {
+                inSingleQuote = !inSingleQuote;
+            } else if (c == '"' && !inSingleQuote) {
+                inDoubleQuote = !inDoubleQuote;
+            } else if (Character.isWhitespace(c) && !inSingleQuote && !inDoubleQuote) {
+                if (current.length() > 0) {
+                    result.add(current.toString());
+                    current.setLength(0);
+                }
+            } else {
+                current.append(c);
+            }
+        }
+        if (current.length() > 0) {
+            result.add(current.toString());
+        }
+        return result;
     }
 
     public Process serve(int protocol, int port, boolean allowRemoteAccess, String user, String password, RemoteItem remote, String servePath) {
