@@ -66,6 +66,7 @@ public class FilePicker extends AppCompatActivity implements FilePickerAdapter.O
         super.onCreate(savedInstanceState);
         ActivityHelper.applyTheme(this);
         setContentView(R.layout.activity_file_picker);
+        ActivityHelper.applyEdgeToEdgeInsets(this);
         Toolbar toolbar = findViewById(R.id.toolbar);
         setSupportActionBar(toolbar);
         actionBar = getSupportActionBar();

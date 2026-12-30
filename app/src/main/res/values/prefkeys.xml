@@ -32,4 +32,9 @@
     <string name="pref_key_renamed_remote_prefix" translatable="false">remote_name_%1$s</string>
     <string name="pref_key_local_alias_remotes" translatable="false">local_alias_remotes</string>
     <string name="pref_key_refresh_local_aliases" translatable="false">refresh_local_aliases</string>
+    <string name="pref_key_rclone_vfs_cache_mode" translatable="false">rclone_vfs_cache_mode</string>
+    <string name="pref_key_rclone_vfs_cache_max_size" translatable="false">rclone_vfs_cache_max_size</string>
+    <string name="pref_key_rclone_vfs_cache_max_age" translatable="false">rclone_vfs_cache_max_age</string>
+    <string name="pref_key_rclone_dir_cache_time" translatable="false">rclone_dir_cache_time</string>
+    <string name="pref_key_rclone_serve_extra_args" translatable="false">rclone_serve_extra_args</string>
 </resources>

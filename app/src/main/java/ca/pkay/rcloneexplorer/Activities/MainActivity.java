@@ -24,6 +24,7 @@ import android.view.SubMenu;
 import android.view.View;
 import android.widget.Toast;
 
+import androidx.activity.OnBackPressedCallback;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.appcompat.app.ActionBar;
@@ -135,8 +136,69 @@ public class MainActivity extends AppCompatActivity
         }
 
         drawer = findViewById(R.id.drawer_layout);
+        toolbar.setNavigationOnClickListener(v -> {
+            Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.flFragment);
+            if (currentFragment instanceof FileExplorerFragment) {
+                if (((FileExplorerFragment) currentFragment).handleNavigationClick()) {
+                    return;
+                }
+            }
+            openNavigationDrawer();
+        });
+
+        getOnBackPressedDispatcher().addCallback(this, new OnBackPressedCallback(true) {
+            @Override
+            public void handleOnBackPressed() {
+                if (drawer.isDrawerOpen(GravityCompat.START)) {
+                    drawer.closeDrawer(GravityCompat.START);
+                    return;
+                }
+
+                Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.flFragment);
+                if (currentFragment instanceof FileExplorerFragment) {
+                    if (((FileExplorerFragment) currentFragment).onBackButtonPressed()) {
+                        return;
+                    }
+                    View searchButton = findViewById(R.id.searchButton);
+                    if (searchButton != null) {
+                        searchButton.setVisibility(View.INVISIBLE);
+                    }
+                    fragment = null;
+                    setEnabled(false);
+                    getOnBackPressedDispatcher().onBackPressed();
+                    setEnabled(true);
+                    return;
+                } else if (currentFragment instanceof TasksFragment
+                        || currentFragment instanceof TriggerFragment
+                        || currentFragment instanceof LogFragment
+                        || currentFragment instanceof PermissionFragment) {
+                    View searchButton = findViewById(R.id.searchButton);
+                    if (searchButton != null) {
+                        searchButton.setVisibility(View.INVISIBLE);
+                    }
+                    startRemotesFragment();
+                    return;
+                }
+
+                View searchButton = findViewById(R.id.searchButton);
+                if (searchButton != null) {
+                    searchButton.setVisibility(View.INVISIBLE);
+                }
+                setEnabled(false);
+                getOnBackPressedDispatcher().onBackPressed();
+                setEnabled(true);
+            }
+        });
+
         navigationView = findViewById(R.id.nav_view);
         navigationView.setNavigationItemSelectedListener(this);
+        View navHeader = navigationView.getHeaderCount() > 0 ? navigationView.getHeaderView(0) : null;
+        ActivityHelper.applyDrawerEdgeToEdgeInsets(
+                drawer,
+                findViewById(R.id.main_coordinator),
+                navHeader,
+                findViewById(R.id.nav_bottom_actions)
+        );
 
         rclone = new Rclone(this);
 
@@ -242,7 +304,8 @@ public class MainActivity extends AppCompatActivity
 
     @Override
     public boolean onOptionsItemSelected(MenuItem item) {
-        if (item.getItemId() == android.R.id.home && !(fragment instanceof FileExplorerFragment)) {
+        Fragment currentFragment = getSupportFragmentManager().findFragmentById(R.id.flFragment);
+        if (item.getItemId() == android.R.id.home && !(currentFragment instanceof FileExplorerFragment)) {
             drawer.openDrawer(GravityCompat.START);
             return true;
         } else {

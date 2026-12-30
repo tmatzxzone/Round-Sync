@@ -2,7 +2,6 @@ package ca.pkay.rcloneexplorer.RemoteConfig
 
 import android.content.Context
 import android.os.Bundle
-import android.util.TypedValue
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
@@ -42,6 +41,7 @@ class RemoteConfig : AppCompatActivity(), ProviderSelectedListener {
         super.onCreate(savedInstanceState)
         applyTheme()
         setContentView(R.layout.activity_remote_config)
+        ActivityHelper.applyEdgeToEdgeInsets(this)
         val toolbar = findViewById<Toolbar>(R.id.toolbar)
         setSupportActionBar(toolbar)
         val actionBar = supportActionBar
@@ -193,9 +193,6 @@ class RemoteConfig : AppCompatActivity(), ProviderSelectedListener {
 
     private fun applyTheme() {
         ActivityHelper.applyTheme(this)
-        val typedValue = TypedValue()
-        theme.resolveAttribute(R.attr.colorPrimaryDark, typedValue, true)
-        window.statusBarColor = typedValue.data
     }
 
     private fun startConfig(provider: Provider) {
